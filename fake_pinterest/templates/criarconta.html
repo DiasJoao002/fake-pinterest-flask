@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Pinterest</title>
+</head>
+
+<body>
+    <h2>Junte-se a nós.</h2>
+
+    <form method="POST">
+
+        {{form.crsf_token}}
+
+            {{form.email.label()}}
+            {{form.email()}}
+
+            {{form.username.label()}}
+            {{form.username()}}
+
+            {{form.senha.label()}}
+            {{form.senha()}}
+
+            {{form.confirmar_senha.label()}}
+            {{form.confirmar_senha()}}
+
+            {{form.btn_submit()}}
+
+    </form>
+</body>
+</html>
+        
+    
