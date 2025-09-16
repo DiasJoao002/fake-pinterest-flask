@@ -4,20 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fake Pinterest</title>
+    <!-- <link rel="stylesheet" href="../static/styles/home.css"> -->
 </head>
 
 <body>
     <h2>Fake Pinterest</h2>
 
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class=flashes>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
     <form method="POST">
 
-        {{form.crsf_token}}
+        {{form.csrf_token}}
 
             {{form.email.label()}}
             {{form.email()}}
+            {% for error in form.email.errors %}<span style="color: red;">{{error}}</span>{% endfor %}
 
             {{form.senha.label()}}
             {{form.senha()}}
+            {% for error in form.senha.errors %}<span style="color: red;">{{error}}</span>{% endfor %}
 
             {{form.btn_submit()}}
 

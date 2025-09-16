@@ -22,9 +22,9 @@ class FormCriarConta(FlaskForm):
         user = Usuario.query.filter_by(email = email.data).first()
         # se for, significa que o e-mail já está cadastrado
         if user:
-            return ValidationError(message="E-mail already in use. Sign In to continue.")
-    
+            raise ValidationError("E-mail already in use. Sign In to continue.")
+
     def validate_username(self, username):
-        username = Usuario.query.filter_by(username = username.data).first()
-        if username:
-            return ValidationError(message="Username already in use. Choose another one.")
+        user = Usuario.query.filter_by(username = username.data).first()
+        if user:
+            raise ValidationError("Username already in use. Choose another one.")
